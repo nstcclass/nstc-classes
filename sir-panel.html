@@ -113,13 +113,64 @@ body.login-mode main{max-width:none;padding:0}
 .rec .ph{width:42px;height:42px;font-size:17px}
 .rec b{display:block;font-size:15px}.rec span{font-size:12.5px;color:var(--muted)}
 .rec .when{margin-left:auto;font-size:12.5px;color:var(--muted);text-align:right}
+
+/* ---- साइड मेनू ---- */
+:root{--hh:60px}
+header{min-height:var(--hh);position:sticky;top:0;z-index:60}
+.mbtn{background:#ffffff18;color:#fff;border:1px solid #ffffff55;border-radius:10px;width:42px;height:42px;font-size:22px;cursor:pointer;flex:none}
+.hl{display:flex;align-items:center;gap:10px;min-width:0}
+#side{position:fixed;top:var(--hh);bottom:0;left:0;width:260px;background:#0b3d33;color:#e8f6f1;overflow-y:auto;z-index:55;transform:translateX(-100%);transition:transform .2s;padding:12px 0 24px}
+#side.open{transform:none}
+#sideBg{position:fixed;inset:var(--hh) 0 0 0;background:#0008;z-index:54;display:none}
+#sideBg.open{display:block}
+.sbrand{display:flex;align-items:center;gap:10px;padding:4px 16px 12px;border-bottom:1px solid #ffffff22}
+.sbrand img{width:40px;height:40px;border-radius:10px;background:#fff;object-fit:contain;padding:2px}
+.sbrand b{display:block;font-size:15px}.sbrand small{color:#9fd8c8;font-size:12px}
+.ssel{padding:10px 16px 4px}
+.ssel label{color:#9fd8c8;margin:0 0 4px}
+.ssel select{background:#0f4d41;color:#fff;border:1px solid #ffffff33;padding:10px}
+#side .sh{display:block;padding:14px 16px 4px;font-size:11px;letter-spacing:1.5px;color:#7fc4b0;font-weight:700}
+#side nav button,#side nav a{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:0;color:#e8f6f1;padding:12px 16px;font-size:15px;cursor:pointer;text-decoration:none;border-left:4px solid transparent}
+#side nav button.on{background:#17a2a0;color:#fff;border-left-color:#f5bd3d;font-weight:700}
+#side nav button:disabled{opacity:.45;cursor:default}
+#side nav button:not(:disabled):not(.on):hover,#side nav a:hover{background:#ffffff14}
+body.login-mode #side,body.login-mode #sideBg,body.login-mode .mbtn{display:none!important}
+@media(min-width:900px){
+ #side{transform:none}
+ .mbtn{display:none}
+ body:not(.login-mode) main{margin-left:260px;max-width:none;padding:22px 28px}
+ body:not(.login-mode) main>section{max-width:900px}
+ .tiles{grid-template-columns:repeat(4,1fr)}
+}
 </style>
 </head>
 <body>
 <header>
-  <div><strong>NO.1 SCIENCE TEACHING CENTRE</strong><small>शिक्षक पैनल · केवल सर लोगों के लिए</small></div>
+  <div class="hl"><button id="menuBtn" class="mbtn" type="button" aria-label="मेनू">☰</button><div><strong>NO.1 SCIENCE TEACHING CENTRE</strong><small>शिक्षक पैनल · केवल सर लोगों के लिए</small></div></div>
   <div class="hbtns"><button id="themeBtn" type="button" aria-label="Dark mode / डार्क मोड">🌙</button><button id="logoutBtn" type="button" class="hide">बाहर निकलें</button></div>
 </header>
+<div id="sideBg"></div>
+<aside id="side">
+  <div class="sbrand"><img src="images/logo.png" alt=""><div><b>NSTC Classes</b><small>शिक्षक पैनल</small></div></div>
+  <div class="ssel"><label for="sideCls">कक्षा चुनिए</label><select id="sideCls"><option value="">— चुनिए —</option><option value="class-6">कक्षा 6</option><option value="class-7">कक्षा 7</option><option value="class-8">कक्षा 8</option><option value="class-9">कक्षा 9</option><option value="class-10">कक्षा 10</option><option value="class-11">कक्षा 11</option><option value="class-12">कक्षा 12</option></select></div>
+  <nav>
+    <span class="sh">मुख्य</span>
+    <button type="button" data-go="home">🏠 डैशबोर्ड</button>
+    <span class="sh">विद्यार्थी</span>
+    <button type="button" data-go="stu">🎓 विद्यार्थी और उपस्थिति</button>
+    <button type="button" data-go="add">➕ नया दाखिला</button>
+    <span class="sh">फीस</span>
+    <button type="button" data-go="fee">💰 फीस जमा / बकाया</button>
+    <span class="sh">जल्द आ रहे हैं</span>
+    <button type="button" disabled>📢 सूचनाएँ</button>
+    <button type="button" disabled>📝 परीक्षा और अंक</button>
+    <span class="sh">वेबसाइट</span>
+    <a href="index.html">🌐 वेबसाइट देखें</a>
+    <a href="test.html">🧪 ऑनलाइन टेस्ट</a>
+    <a href="study-material.html">📚 अध्ययन सामग्री</a>
+    <button type="button" id="sideLogout">🚪 बाहर निकलें</button>
+  </nav>
+</aside>
 <main>
 
 <section id="loginView">
@@ -158,7 +209,7 @@ body.login-mode main{max-width:none;padding:0}
 </section>
 
 <section id="classView" class="hide">
-  <div class="card">
+  <div class="card" id="cardFilter">
     <div class="acts" style="justify-content:space-between;align-items:center">
       <button class="btn ghost sm" id="backHome" type="button">← सभी कक्षाएँ</button>
       <b id="clsTitle"></b>
@@ -170,7 +221,7 @@ body.login-mode main{max-width:none;padding:0}
     <label for="searchIn">खोजें (नाम / रोल / मोबाइल)</label><input id="searchIn" type="search">
   </div>
 
-  <div class="card">
+  <div class="card" id="cardAtt">
     <h2>उपस्थिति</h2>
     <div class="dash"><div class="p"><b id="nP">0</b><span>Present</span></div><div class="a"><b id="nA">0</b><span>Absent</span></div><div><b id="nT">0</b><span>Total</span></div></div>
     <div class="acts" style="margin-bottom:12px">
@@ -182,7 +233,19 @@ body.login-mode main{max-width:none;padding:0}
     <p class="note" id="saveNote"></p>
   </div>
 
-  <div class="card">
+  <div class="card" id="feeCard">
+    <h2>💰 फीस</h2>
+    <div class="row2">
+      <div><label for="feeMonth">महीना</label><input id="feeMonth" type="month"></div>
+      <div><label for="feeMode">भुगतान कैसे मिला</label><select id="feeMode"><option value="Cash">नकद</option><option value="UPI">UPI</option><option value="Other">अन्य</option></select></div>
+    </div>
+    <label for="feeFilter">दिखाएँ</label><select id="feeFilter"><option value="all">सभी विद्यार्थी</option><option value="due">सिर्फ़ बकाया वाले</option></select>
+    <div class="dash" style="margin-top:12px"><div class="p"><b id="fPaid">0</b><span>जमा (₹)</span></div><div class="a"><b id="fDue">0</b><span>बकाया (₹)</span></div><div><b id="fCnt">0</b><span>बकाया वाले</span></div></div>
+    <div id="feeList"></div>
+    <p class="note">मासिक फीस विद्यार्थी की जानकारी (✏️ सुधारें) में तय होती है। फीस 0 हो तो हिसाब नहीं बनता।</p>
+  </div>
+
+  <div class="card" id="cardAdd">
     <details id="addBox">
       <summary id="addTitle">➕ नया विद्यार्थी जोड़ें</summary>
       <label for="fName">विद्यार्थी का पूरा नाम *</label><input id="fName" type="text" maxlength="60">
@@ -194,6 +257,7 @@ body.login-mode main{max-width:none;padding:0}
         <div><label for="fBatch">बैच (जैसे सुबह / शाम)</label><input id="fBatch" type="text" maxlength="30"></div>
         <div><label for="fAdm">एडमिशन की तारीख़</label><input id="fAdm" type="date"></div>
       </div>
+      <label for="fFee">मासिक फीस (₹) — बाद में भी बदल सकते हैं</label><input id="fFee" type="text" inputmode="numeric" maxlength="6" placeholder="जैसे 500">
       <label for="fSPhone">विद्यार्थी का मोबाइल (वैकल्पिक)</label><input id="fSPhone" type="tel" inputmode="numeric" maxlength="14">
       <label for="fFather">पिता का नाम</label><input id="fFather" type="text" maxlength="60">
       <label for="fMother">माता का नाम</label><input id="fMother" type="text" maxlength="60">
@@ -232,7 +296,7 @@ body.login-mode main{max-width:none;padding:0}
   var API = 'https://nstc-admin.classesnstc.workers.dev';
   var CLASSES = [6, 7, 8, 9, 10, 11, 12];
   var MONTHS = ['जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'];
-  var S = { cls: '', date: '', batch: '', q: '', students: [], att: {}, marks: {}, editing: null, photo: undefined, attMonth: '' };
+  var S = { cls: '', date: '', batch: '', q: '', students: [], att: {}, marks: {}, editing: null, photo: undefined, attMonth: '', fees: {}, feeMonth: '', sec: 'home' };
 
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -280,7 +344,7 @@ body.login-mode main{max-width:none;padding:0}
     document.body.classList.toggle('login-mode', v === 'loginView');
   }
   function logout(expired) {
-    sessionStorage.removeItem('nstc_admin_token'); S.students = []; S.att = {}; S.marks = {}; views('loginView');
+    sessionStorage.removeItem('nstc_admin_token'); S.students = []; S.att = {}; S.marks = {}; S.cls = ''; S.sec = 'home'; $('sideCls').value = ''; closeSide(); views('loginView');
     $('loginErr').textContent = expired ? 'समय पूरा हो गया। फिर से लॉगिन कीजिए।' : '';
   }
   function login() {
@@ -304,6 +368,7 @@ body.login-mode main{max-width:none;padding:0}
     return '<div class="bar"><div class="bl"><span>' + label + ' (' + n + ')</span><span>' + pct + '%</span></div><div class="track"><div class="fill ' + cls + '" style="width:' + pct + '%"></div></div></div>';
   }
   function home() {
+    S.sec = 'home'; markNav();
     views('homeView');
     var d = todayStr(), mo = monthOf(d);
     $('todayTxt').textContent = dateHindi(d);
@@ -335,10 +400,11 @@ body.login-mode main{max-width:none;padding:0}
   // ---- कक्षा का पन्ना ----
   function openClass(c) {
     S.cls = c; S.batch = ''; S.q = ''; S.date = S.date || todayStr(); resetForm();
-    views('classView'); $('dateIn').value = S.date; $('searchIn').value = ''; $('clsTitle').textContent = 'कक्षा ' + clsNum();
+    if (S.sec === 'home' || !S.sec) S.sec = 'stu'; $('sideCls').value = c; views('classView'); showSec(); $('dateIn').value = S.date; $('searchIn').value = ''; $('clsTitle').textContent = 'कक्षा ' + clsNum();
     $('list').innerHTML = '<p class="note">खुल रहा है…</p>';
-    Promise.all([api({ action: 'list', cls: S.cls }), api({ action: 'attendance', cls: S.cls, month: monthOf(S.date) })])
-      .then(function (r) { S.students = r[0].students; S.att = r[1].attendance; S.attMonth = monthOf(S.date); initMarks(); renderAll(); })
+    S.fees = {}; S.feeOff = false; S.feeMonth = S.feeMonth || todayStr().slice(0, 7);
+    Promise.all([api({ action: 'list', cls: S.cls }), api({ action: 'attendance', cls: S.cls, month: monthOf(S.date) }), api({ action: 'feeget', cls: S.cls }).catch(function (e) { if (e.message === 'relogin') throw e; S.feeOff = true; return { fees: {} }; })])
+      .then(function (r) { S.students = r[0].students; S.att = r[1].attendance; S.fees = r[2].fees || {}; S.attMonth = monthOf(S.date); initMarks(); renderAll(); })
       .catch(function (e) { if (e.message !== 'relogin') $('list').innerHTML = '<p class="err">' + esc(e.message) + '</p>'; });
   }
   function initMarks() { S.marks = {}; S.students.forEach(function (s) { var v = (S.att[s.id] || {})[S.date]; if (v) S.marks[s.id] = v; }); }
@@ -354,7 +420,7 @@ body.login-mode main{max-width:none;padding:0}
     var set = {}; S.students.forEach(function (s) { if (s.batch) set[s.batch] = 1; });
     $('batchSel').innerHTML = '<option value="">सभी बैच</option>' + Object.keys(set).sort().map(function (b) { return '<option value="' + esc(b) + '"' + (S.batch === b ? ' selected' : '') + '>' + esc(b) + '</option>'; }).join('');
   }
-  function renderAll() { renderBatches(); renderList(); }
+  function renderAll() { renderBatches(); renderList(); renderFees(); }
 
   function renderList() {
     var v = visible(), p = 0, a = 0;
@@ -387,6 +453,91 @@ body.login-mode main{max-width:none;padding:0}
       .catch(function (e) { $('saveBtn').disabled = false; if (e.message !== 'relogin') toast(e.message); });
   }
 
+  // ---- साइड मेनू ----
+  function setHH() { document.documentElement.style.setProperty('--hh', document.querySelector('header').offsetHeight + 'px'); }
+  window.addEventListener('resize', setHH); window.addEventListener('load', setHH); setHH();
+  function markNav() { Array.prototype.forEach.call(document.querySelectorAll('#side [data-go]'), function (b) { b.classList.toggle('on', b.getAttribute('data-go') === S.sec); }); }
+  function closeSide() { $('side').classList.remove('open'); $('sideBg').classList.remove('open'); }
+  function openSide() { setHH(); $('side').classList.add('open'); $('sideBg').classList.add('open'); }
+  function showSec() {
+    var sec = S.sec;
+    $('cardFilter').classList.toggle('hide', sec === 'add');
+    $('cardAtt').classList.toggle('hide', sec !== 'stu');
+    $('feeCard').classList.toggle('hide', sec !== 'fee');
+    $('cardAdd').classList.toggle('hide', sec !== 'add');
+    if (sec === 'add') $('addBox').open = true;
+    markNav(); window.scrollTo(0, 0);
+  }
+  function setSec(sec) {
+    if (sec === 'home') { home(); closeSide(); return; }
+    if (!S.cls) { toast('पहले बाईं ओर से कक्षा चुनिए।'); openSide(); $('sideCls').focus(); return; }
+    S.sec = sec; views('classView'); showSec(); closeSide();
+  }
+
+  // ---- फीस ----
+  function feeMonthLabel(m) { return MONTHS[parseInt(m.slice(5, 7), 10) - 1] + ' ' + m.slice(0, 4); }
+  function feePaid(id, m) { return (S.fees[id] || []).filter(function (p) { return p.m === m; }).reduce(function (t, p) { return t + p.a; }, 0); }
+  function feeInfo(s, m) {
+    var fee = s.monthlyFee || 0, paid = feePaid(s.id, m);
+    var started = !s.admissionDate || s.admissionDate.slice(0, 7) <= m;
+    var due = (fee > 0 && started) ? Math.max(0, fee - paid) : 0;
+    return { fee: fee, paid: paid, due: due, started: started };
+  }
+  function feeText(s, kind, extra) {
+    var m = S.feeMonth, i = feeInfo(s, m), L = ['नमस्कार अभिभावक जी,', ''];
+    if (kind === 'receipt') {
+      L.push('आपके बच्चे ' + s.name + ' (कक्षा ' + clsNum() + ') की ' + feeMonthLabel(m) + ' की फीस ₹' + extra + ' प्राप्त हुई।', 'इस महीने कुल जमा: ₹' + i.paid, 'बकाया: ₹' + i.due);
+    } else {
+      L.push('आपके बच्चे ' + s.name + ' (कक्षा ' + clsNum() + ') की ' + feeMonthLabel(m) + ' की फीस ₹' + i.due + ' बकाया है (मासिक फीस ₹' + i.fee + ').', 'कृपया जल्द जमा कर दें।');
+    }
+    L.push('', 'धन्यवाद।', 'NO.1 SCIENCE TEACHING CENTRE');
+    return L.join('\n');
+  }
+  function renderFees() {
+    if (!S.feeMonth) S.feeMonth = todayStr().slice(0, 7);
+    $('feeMonth').value = S.feeMonth;
+    var m = S.feeMonth, all = visible(), paid = 0, due = 0, cnt = 0;
+    S.students.forEach(function (s) { var i = feeInfo(s, m); paid += i.paid; due += i.due; if (i.due > 0) cnt++; });
+    $('fPaid').textContent = paid; $('fDue').textContent = due; $('fCnt').textContent = cnt;
+    if (S.feeOff) { $('feeList').innerHTML = '<p class="err">फीस की सुविधा अभी चालू नहीं है (सर्वर अपडेट बाक़ी है)। बाक़ी पैनल सामान्य चलेगा।</p>'; return; }
+    var onlyDue = $('feeFilter').value === 'due';
+    var rows = all.filter(function (s) { return !onlyDue || feeInfo(s, m).due > 0; });
+    $('feeList').innerHTML = rows.length ? rows.map(function (s) {
+      var i = feeInfo(s, m), tag;
+      if (!i.fee) tag = '<span class="tag">फीस तय नहीं</span>';
+      else if (!i.started) tag = '<span class="tag">एडमिशन से पहले</span>';
+      else if (i.due > 0) tag = '<span class="tag" style="background:#fde8e8;color:#9b1c1c">बकाया ₹' + i.due + '</span>';
+      else tag = '<span class="tag" style="background:#e1f5ea;color:#12634b">जमा ✔</span>';
+      return '<div class="st" data-fid="' + esc(s.id) + '"><div class="st-head"><div><b>' + esc(s.name) + '</b><span class="tag">रोल ' + esc(s.rollNo || '-') + '</span>' + tag + '</div></div>' +
+        '<div class="st-sub">मासिक फीस: ₹' + i.fee + ' · इस महीने जमा: ₹' + i.paid + '</div>' +
+        '<div class="acts"><button type="button" class="btn green sm" data-fact="pay">💵 फीस जमा करें</button>' +
+        (i.paid > 0 ? '<button type="button" class="btn wa sm" data-fact="rcpt">🧾 रसीद भेजें</button><button type="button" class="btn ghost sm" data-fact="undo">↩ पिछली जमा हटाएँ</button>' : '') +
+        (i.due > 0 ? '<button type="button" class="btn wa sm" data-fact="rem">⏰ बकाया याद दिलाएँ</button>' : '') + '</div></div>';
+    }).join('') : '<p class="note">' + (onlyDue ? 'इस महीने कोई बकाया नहीं 🎉' : 'कोई विद्यार्थी नहीं।') + '</p>';
+  }
+  function feeAction(s, act) {
+    if (S.feeOff) { toast('फीस की सुविधा अभी चालू नहीं है।'); return; }
+    var m = S.feeMonth, i = feeInfo(s, m);
+    if (act === 'pay') {
+      var v = prompt(s.name + ' — ' + feeMonthLabel(m) + '\nकितनी फीस जमा हुई? (₹)', i.due > 0 ? String(i.due) : '');
+      if (v === null) return;
+      var amt = parseInt(v, 10);
+      if (!(amt >= 1)) { toast('सही रकम लिखिए।'); return; }
+      api({ action: 'feepay', cls: S.cls, id: s.id, month: m, amount: amt, date: todayStr(), mode: $('feeMode').value })
+        .then(function (j) { S.fees = j.fees; renderFees(); toast('₹' + amt + ' जमा हो गए ✔'); curMsg = s; $('modalTo').textContent = s.name + ' के अभिभावक · ' + s.guardianPhone; $('modalText').value = feeText(s, 'receipt', amt); syncWa(); $('modal').classList.add('open'); })
+        .catch(function (e) { if (e.message !== 'relogin') toast(e.message); });
+    } else if (act === 'undo') {
+      var arr = (S.fees[s.id] || []).filter(function (p) { return p.m === m; }); if (!arr.length) return;
+      var last = arr[arr.length - 1];
+      if (!confirm('₹' + last.a + ' (' + fmtDate(last.d) + ') की जमा हटाएँ?')) return;
+      api({ action: 'feedel', cls: S.cls, id: s.id, n: last.n }).then(function (j) { S.fees = j.fees; renderFees(); toast('हटा दिया'); }).catch(function (e) { if (e.message !== 'relogin') toast(e.message); });
+    } else {
+      var last2 = (S.fees[s.id] || []).filter(function (p) { return p.m === m; }).slice(-1)[0];
+      curMsg = s; $('modalTo').textContent = s.name + ' के अभिभावक · ' + s.guardianPhone;
+      $('modalText').value = feeText(s, act === 'rcpt' ? 'receipt' : 'reminder', last2 ? last2.a : 0); syncWa(); $('modal').classList.add('open');
+    }
+  }
+
   // ---- संदेश (पहले दिखेगा, फिर WhatsApp) ----
   var curMsg = null;
   function openMsg(s) {
@@ -414,12 +565,12 @@ body.login-mode main{max-width:none;padding:0}
   }
   function showPrev(src) { var p = $('photoPrev'); if (src) { p.src = src; p.classList.remove('hide'); $('rmPhoto').classList.remove('hide'); } else { p.classList.add('hide'); $('rmPhoto').classList.add('hide'); } }
   function resetForm() {
-    ['fName', 'fRoll', 'fBatch', 'fAdm', 'fSPhone', 'fFather', 'fMother', 'fGPhone'].forEach(function (i) { $(i).value = ''; });
+    ['fName', 'fRoll', 'fBatch', 'fAdm', 'fFee', 'fSPhone', 'fFather', 'fMother', 'fGPhone'].forEach(function (i) { $(i).value = ''; });
     $('fBoard').value = ''; $('fPhoto').value = ''; S.photo = undefined; S.editing = null; showPrev('');
     $('formErr').textContent = ''; $('saveStudent').textContent = 'जोड़ें'; $('addTitle').textContent = '➕ नया विद्यार्थी जोड़ें'; $('cancelEdit').classList.add('hide');
   }
   function submitStudent() {
-    var body = { action: S.editing ? 'update' : 'add', cls: S.cls, id: S.editing, name: $('fName').value, rollNo: $('fRoll').value, board: $('fBoard').value, batch: $('fBatch').value, admissionDate: $('fAdm').value, studentPhone: $('fSPhone').value, fatherName: $('fFather').value, motherName: $('fMother').value, guardianPhone: $('fGPhone').value };
+    var body = { action: S.editing ? 'update' : 'add', cls: S.cls, id: S.editing, name: $('fName').value, rollNo: $('fRoll').value, board: $('fBoard').value, batch: $('fBatch').value, admissionDate: $('fAdm').value, monthlyFee: $('fFee').value, studentPhone: $('fSPhone').value, fatherName: $('fFather').value, motherName: $('fMother').value, guardianPhone: $('fGPhone').value };
     if (S.photo !== undefined) body.photo = S.photo;
     if (!body.name.trim()) { $('formErr').textContent = 'विद्यार्थी का नाम लिखिए।'; return; }
     $('saveStudent').disabled = true; $('formErr').textContent = '';
@@ -435,8 +586,8 @@ body.login-mode main{max-width:none;padding:0}
   $('logoutBtn').addEventListener('click', function () { logout(false); });
   $('tiles').addEventListener('click', function (e) { var t = e.target.closest ? e.target.closest('.tile') : null; if (t) openClass(t.getAttribute('data-cls')); });
   $('backHome').addEventListener('click', home);
-  $('batchSel').addEventListener('change', function () { S.batch = this.value; renderList(); });
-  $('searchIn').addEventListener('input', function () { S.q = this.value; renderList(); });
+  $('batchSel').addEventListener('change', function () { S.batch = this.value; renderList(); renderFees(); });
+  $('searchIn').addEventListener('input', function () { S.q = this.value; renderList(); renderFees(); });
   $('dateIn').addEventListener('change', function () {
     if (!this.value) return; S.date = this.value;
     if (monthOf(S.date) !== S.attMonth) {
@@ -453,6 +604,18 @@ body.login-mode main{max-width:none;padding:0}
   $('modalText').addEventListener('input', syncWa);
   $('modalClose').addEventListener('click', function () { $('modal').classList.remove('open'); });
   $('modalCopy').addEventListener('click', function () { copyText($('modalText').value).then(function () { toast('मैसेज कॉपी हो गया'); }).catch(function () { toast('कॉपी नहीं हो पाया।'); }); });
+  $('menuBtn').addEventListener('click', function () { $('side').classList.contains('open') ? closeSide() : openSide(); });
+  $('sideBg').addEventListener('click', closeSide);
+  $('sideLogout').addEventListener('click', function () { logout(false); });
+  $('sideCls').addEventListener('change', function () { if (this.value) { if (S.sec === 'home') S.sec = 'stu'; openClass(this.value); closeSide(); } });
+  Array.prototype.forEach.call(document.querySelectorAll('#side [data-go]'), function (b) { b.addEventListener('click', function () { setSec(b.getAttribute('data-go')); }); });
+  $('feeMonth').addEventListener('change', function () { if (this.value) { S.feeMonth = this.value; renderFees(); } });
+  $('feeFilter').addEventListener('change', renderFees);
+  $('feeList').addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('[data-fact]') : null; if (!btn) return;
+    var row = btn.closest('.st'); if (!row) return; var id = row.getAttribute('data-fid');
+    var s = S.students.filter(function (x) { return x.id === id; })[0]; if (s) feeAction(s, btn.getAttribute('data-fact'));
+  });
   $('list').addEventListener('click', function (e) {
     var btn = e.target.closest ? e.target.closest('[data-act]') : null; if (!btn) return;
     var row = btn.closest('.st'); if (!row) return; var id = row.getAttribute('data-id'), act = btn.getAttribute('data-act');
@@ -463,8 +626,8 @@ body.login-mode main{max-width:none;padding:0}
       if (!confirm(s.name + ' को हटाएँ?')) return;
       api({ action: 'remove', cls: S.cls, id: id }).then(function (j) { S.students = j.students; delete S.marks[id]; renderAll(); toast('हटा दिया'); }).catch(function (er) { if (er.message !== 'relogin') toast(er.message); });
     } else if (act === 'edit') {
-      S.editing = id; S.photo = undefined;
-      $('fName').value = s.name; $('fRoll').value = s.rollNo || ''; $('fBoard').value = s.board || ''; $('fBatch').value = s.batch || ''; $('fAdm').value = s.admissionDate || '';
+      S.sec = 'add'; showSec(); S.editing = id; S.photo = undefined;
+      $('fName').value = s.name; $('fRoll').value = s.rollNo || ''; $('fBoard').value = s.board || ''; $('fBatch').value = s.batch || ''; $('fAdm').value = s.admissionDate || ''; $('fFee').value = s.monthlyFee || '';
       $('fSPhone').value = s.studentPhone || ''; $('fFather').value = s.fatherName || ''; $('fMother').value = s.motherName || ''; $('fGPhone').value = s.guardianPhone || ''; showPrev(s.photo || '');
       $('saveStudent').textContent = 'सुधार सहेजें'; $('addTitle').textContent = '✏️ विद्यार्थी की जानकारी सुधारें'; $('cancelEdit').classList.remove('hide');
       $('addBox').open = true; $('addBox').scrollIntoView({ behavior: 'smooth' });
