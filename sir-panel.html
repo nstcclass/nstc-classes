@@ -172,6 +172,8 @@ body.login-mode #side,body.login-mode #sideBg,body.login-mode .mbtn{display:none
     <a href="index.html">🌐 वेबसाइट देखें</a>
     <a href="test.html">🧪 ऑनलाइन टेस्ट</a>
     <a href="study-material.html">📚 अध्ययन सामग्री</a>
+    <span class="sh">ऐप</span>
+    <button type="button" id="installBtn" class="instBtn">📲 फ़ोन में ऐप इंस्टॉल करें</button>
     <button type="button" id="sideLogout">🚪 बाहर निकलें</button>
   </nav>
 </aside>
@@ -197,6 +199,7 @@ body.login-mode #side,body.login-mode #sideBg,body.login-mode .mbtn{display:none
       <p class="lnote">✅ Only Authorized Teachers Can Access This Panel</p>
     </div>
   </div>
+  <p style="text-align:center;margin:14px 0 0"><button type="button" class="instBtn" style="background:transparent;border:2px solid currentColor;color:inherit;border-radius:12px;padding:11px 16px;font-weight:800;font-size:15px;cursor:pointer">📲 फ़ोन में ऐप इंस्टॉल करें</button></p>
   <p class="lfoot">© 2026 <b>NO.1 SCIENCE TEACHING CENTRE</b> &nbsp;|&nbsp; Admin Panel</p>
 </section>
 
@@ -858,6 +861,11 @@ body.login-mode #side,body.login-mode #sideBg,body.login-mode .mbtn{display:none
   if (sessionStorage.getItem('nstc_admin_token')) home(); else views('loginView');
 })();
 </script>
+<script>(function(){var dp=null,bs=document.querySelectorAll('.instBtn');if(!bs.length)return;function hide(){bs.forEach(function(x){x.style.display='none'})}
+if(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches){hide();return}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e});
+window.addEventListener('appinstalled',hide);
+bs.forEach(function(b){b.addEventListener('click',function(){if(dp){dp.prompt();dp.userChoice.then(function(){dp=null},function(){dp=null})}else{var m=document.getElementById('toast');if(m){m.textContent='Chrome में ⋮ दबाइए → "Add to Home screen" या "Install app" चुनिए।';m.style.display='block';setTimeout(function(){m.style.display='none'},5000)}}})})})();</script>
 <script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}</script>
 </body>
 </html>
