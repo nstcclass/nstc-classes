@@ -159,11 +159,13 @@ body.login-mode #side,body.login-mode #sideBg,body.login-mode .mbtn{display:none
     <span class="sh">विद्यार्थी</span>
     <button type="button" data-go="stu">🎓 विद्यार्थी और उपस्थिति</button>
     <button type="button" data-go="add">➕ नया दाखिला</button>
-    <span class="sh">फीस</span>
+    <button type="button" data-go="enq">📞 प्रवेश पूछताछ</button>
+    <span class="sh">फीस और खर्च</span>
     <button type="button" data-go="fee">💰 फीस जमा / बकाया</button>
-    <span class="sh">जल्द आ रहे हैं</span>
-    <button type="button" disabled>📢 सूचनाएँ</button>
-    <button type="button" disabled>📝 परीक्षा और अंक</button>
+    <button type="button" data-go="exp">🧾 खर्च का हिसाब</button>
+    <span class="sh">पढ़ाई</span>
+    <button type="button" data-go="exam">📝 परीक्षा और अंक</button>
+    <button type="button" data-go="not">📢 सूचनाएँ</button>
     <span class="sh">वेबसाइट</span>
     <a href="index.html">🌐 वेबसाइट देखें</a>
     <a href="test.html">🧪 ऑनलाइन टेस्ट</a>
@@ -248,6 +250,7 @@ body.login-mode #side,body.login-mode #sideBg,body.login-mode .mbtn{display:none
   <div class="card" id="cardAdd">
     <details id="addBox">
       <summary id="addTitle">➕ नया विद्यार्थी जोड़ें</summary>
+      <label for="fCls">कक्षा *</label><select id="fCls"><option value="class-6">कक्षा 6</option><option value="class-7">कक्षा 7</option><option value="class-8">कक्षा 8</option><option value="class-9">कक्षा 9</option><option value="class-10">कक्षा 10</option><option value="class-11">कक्षा 11</option><option value="class-12">कक्षा 12</option></select>
       <label for="fName">विद्यार्थी का पूरा नाम *</label><input id="fName" type="text" maxlength="60">
       <div class="row2">
         <div><label for="fRoll">रोल नंबर (खाली = अपने-आप)</label><input id="fRoll" type="text" inputmode="numeric" maxlength="4"></div>
@@ -272,6 +275,48 @@ body.login-mode #side,body.login-mode #sideBg,body.login-mode .mbtn{display:none
       </div>
       <p class="note">विद्यार्थी केवल सर जोड़ सकते हैं। वह चुनी हुई कक्षा में जुड़ेगा।</p>
     </details>
+  </div>
+</section>
+<section id="toolView" class="hide">
+  <div class="card hide" id="tEnq"><h2>📞 प्रवेश पूछताछ</h2>
+    <details id="enqBox"><summary>➕ नई पूछताछ जोड़ें</summary>
+      <label for="eName">नाम *</label><input id="eName" type="text" maxlength="60">
+      <div class="row2"><div><label for="eCls">कक्षा</label><select id="eCls"><option value="">चुनिए</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></div>
+      <div><label for="ePhone">मोबाइल *</label><input id="ePhone" type="tel" inputmode="numeric" maxlength="14"></div></div>
+      <label for="eNote">टिप्पणी</label><input id="eNote" type="text" maxlength="120">
+      <p class="err" id="eErr"></p><button class="btn green" id="eSave" type="button">जोड़ें</button>
+    </details>
+    <div id="enqList" style="margin-top:12px"></div>
+  </div>
+  <div class="card hide" id="tNot"><h2>📢 सूचनाएँ</h2>
+    <details open><summary>➕ नई सूचना</summary>
+      <label for="nTitle">शीर्षक *</label><input id="nTitle" type="text" maxlength="80">
+      <label for="nText">सूचना *</label><textarea id="nText" maxlength="600" style="min-height:100px"></textarea>
+      <p class="err" id="nErr"></p><button class="btn green" id="nSave" type="button">सहेजें</button>
+    </details>
+    <div id="notList" style="margin-top:12px"></div>
+  </div>
+  <div class="card hide" id="tExam"><h2>📝 परीक्षा और अंक — <span id="exCls"></span></h2>
+    <details id="exBox"><summary>➕ नई परीक्षा / टेस्ट</summary>
+      <label for="xName">नाम (जैसे मासिक टेस्ट-1) *</label><input id="xName" type="text" maxlength="60">
+      <div class="row2"><div><label for="xSub">विषय *</label><input id="xSub" type="text" maxlength="30"></div><div><label for="xMax">पूर्णांक *</label><input id="xMax" type="text" inputmode="numeric" maxlength="4" value="100"></div></div>
+      <label for="xDate">तारीख़</label><input id="xDate" type="date">
+      <p class="err" id="xErr"></p><button class="btn green" id="xSave" type="button">बनाएँ</button>
+    </details>
+    <label for="xSel">परीक्षा चुनिए</label><select id="xSel"></select>
+    <div id="marksList" style="margin-top:10px"></div>
+    <button class="btn green hide" id="marksSave" type="button" style="width:100%;margin-top:6px">💾 अंक सहेजें</button>
+    <div class="acts" style="margin-top:8px"><button class="btn ghost sm hide" id="xDel" type="button">🗑️ यह परीक्षा हटाएँ</button></div>
+  </div>
+  <div class="card hide" id="tExp"><h2>🧾 खर्च का हिसाब</h2>
+    <div class="row2"><div><label for="pMonth">महीना</label><input id="pMonth" type="month"></div><div><label>इस महीने का कुल खर्च</label><div class="dash" style="margin:0"><div><b id="pTot" style="font-size:22px">₹0</b></div></div></div></div>
+    <details style="margin-top:10px"><summary>➕ नया खर्च</summary>
+      <div class="row2"><div><label for="pDate">तारीख़</label><input id="pDate" type="date"></div><div><label for="pAmt">रकम (₹) *</label><input id="pAmt" type="text" inputmode="numeric" maxlength="7"></div></div>
+      <label for="pCat">किस पर</label><select id="pCat"><option>किराया</option><option>बिजली</option><option>वेतन</option><option>किताब / सामग्री</option><option>प्रचार</option><option>अन्य</option></select>
+      <label for="pNote">टिप्पणी</label><input id="pNote" type="text" maxlength="80">
+      <p class="err" id="pErr"></p><button class="btn green" id="pSave" type="button">जोड़ें</button>
+    </details>
+    <div id="expList" style="margin-top:12px"></div>
   </div>
 </section>
 </main>
@@ -339,12 +384,12 @@ body.login-mode #side,body.login-mode #sideBg,body.login-mode .mbtn{display:none
       });
   }
   function views(v) {
-    ['loginView', 'homeView', 'classView'].forEach(function (id) { $(id).classList.toggle('hide', id !== v); });
+    ['loginView', 'homeView', 'classView', 'toolView'].forEach(function (id) { $(id).classList.toggle('hide', id !== v); });
     $('logoutBtn').classList.toggle('hide', v === 'loginView');
     document.body.classList.toggle('login-mode', v === 'loginView');
   }
   function logout(expired) {
-    sessionStorage.removeItem('nstc_admin_token'); S.students = []; S.att = {}; S.marks = {}; S.cls = ''; S.sec = 'home'; $('sideCls').value = ''; closeSide(); views('loginView');
+    sessionStorage.removeItem('nstc_admin_token'); S.students = []; S.att = {}; S.marks = {}; S.cls = ''; S.loadedCls = ''; S.sec = 'home'; $('sideCls').value = ''; closeSide(); views('loginView');
     $('loginErr').textContent = expired ? 'समय पूरा हो गया। फिर से लॉगिन कीजिए।' : '';
   }
   function login() {
@@ -399,7 +444,7 @@ body.login-mode #side,body.login-mode #sideBg,body.login-mode .mbtn{display:none
 
   // ---- कक्षा का पन्ना ----
   function openClass(c) {
-    S.cls = c; S.batch = ''; S.q = ''; S.date = S.date || todayStr(); resetForm();
+    S.cls = c; S.loadedCls = c; S.batch = ''; S.q = ''; S.date = S.date || todayStr(); resetForm();
     if (S.sec === 'home' || !S.sec) S.sec = 'stu'; $('sideCls').value = c; views('classView'); showSec(); $('dateIn').value = S.date; $('searchIn').value = ''; $('clsTitle').textContent = 'कक्षा ' + clsNum();
     $('list').innerHTML = '<p class="note">खुल रहा है…</p>';
     S.fees = {}; S.feeOff = false; S.feeMonth = S.feeMonth || todayStr().slice(0, 7);
@@ -468,10 +513,22 @@ body.login-mode #side,body.login-mode #sideBg,body.login-mode .mbtn{display:none
     if (sec === 'add') $('addBox').open = true;
     markNav(); window.scrollTo(0, 0);
   }
+  var TOOLS = { enq: 'tEnq', not: 'tNot', exam: 'tExam', exp: 'tExp' };
+  function showTool() {
+    Object.keys(TOOLS).forEach(function (k) { $(TOOLS[k]).classList.toggle('hide', k !== S.sec); });
+    markNav(); window.scrollTo(0, 0);
+    ({ enq: loadEnq, not: loadNot, exam: loadExam, exp: loadExp })[S.sec]();
+  }
   function setSec(sec) {
     if (sec === 'home') { home(); closeSide(); return; }
+    if (TOOLS[sec]) {
+      if (sec === 'exam' && !S.cls) { toast('पहले बाईं ओर से कक्षा चुनिए।'); openSide(); $('sideCls').focus(); return; }
+      S.sec = sec; views('toolView'); showTool(); closeSide(); return;
+    }
     if (!S.cls) { toast('पहले बाईं ओर से कक्षा चुनिए।'); openSide(); $('sideCls').focus(); return; }
-    S.sec = sec; views('classView'); showSec(); closeSide();
+    S.sec = sec;
+    if (S.loadedCls !== S.cls) { openClass(S.cls); closeSide(); return; }
+    views('classView'); showSec(); closeSide();
   }
 
   // ---- फीस ----
@@ -546,7 +603,7 @@ body.login-mode #side,body.login-mode #sideBg,body.login-mode .mbtn{display:none
     $('modalText').value = message(s, S.date === todayStr());
     syncWa(); $('modal').classList.add('open');
   }
-  function syncWa() { if (curMsg) $('modalWa').href = 'https://wa.me/91' + curMsg.guardianPhone + '?text=' + encodeURIComponent($('modalText').value); }
+  function syncWa() { if (curMsg) $('modalWa').href = (curMsg.guardianPhone ? 'https://wa.me/91' + curMsg.guardianPhone : 'https://wa.me/') + '?text=' + encodeURIComponent($('modalText').value); }
   function copyText(t) {
     if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t);
     return new Promise(function (res, rej) { var ta = $('modalText'); ta.select(); try { document.execCommand('copy') ? res() : rej(); } catch (e) { rej(e); } });
@@ -566,16 +623,157 @@ body.login-mode #side,body.login-mode #sideBg,body.login-mode .mbtn{display:none
   function showPrev(src) { var p = $('photoPrev'); if (src) { p.src = src; p.classList.remove('hide'); $('rmPhoto').classList.remove('hide'); } else { p.classList.add('hide'); $('rmPhoto').classList.add('hide'); } }
   function resetForm() {
     ['fName', 'fRoll', 'fBatch', 'fAdm', 'fFee', 'fSPhone', 'fFather', 'fMother', 'fGPhone'].forEach(function (i) { $(i).value = ''; });
-    $('fBoard').value = ''; $('fPhoto').value = ''; S.photo = undefined; S.editing = null; showPrev('');
+    $('fBoard').value = ''; $('fCls').value = S.cls || 'class-6'; $('fCls').disabled = false; $('fPhoto').value = ''; S.photo = undefined; S.editing = null; showPrev('');
     $('formErr').textContent = ''; $('saveStudent').textContent = 'जोड़ें'; $('addTitle').textContent = '➕ नया विद्यार्थी जोड़ें'; $('cancelEdit').classList.add('hide');
   }
   function submitStudent() {
-    var body = { action: S.editing ? 'update' : 'add', cls: S.cls, id: S.editing, name: $('fName').value, rollNo: $('fRoll').value, board: $('fBoard').value, batch: $('fBatch').value, admissionDate: $('fAdm').value, monthlyFee: $('fFee').value, studentPhone: $('fSPhone').value, fatherName: $('fFather').value, motherName: $('fMother').value, guardianPhone: $('fGPhone').value };
+    var newCls = S.editing ? S.cls : $('fCls').value; var body = { action: S.editing ? 'update' : 'add', cls: newCls, id: S.editing, name: $('fName').value, rollNo: $('fRoll').value, board: $('fBoard').value, batch: $('fBatch').value, admissionDate: $('fAdm').value, monthlyFee: $('fFee').value, studentPhone: $('fSPhone').value, fatherName: $('fFather').value, motherName: $('fMother').value, guardianPhone: $('fGPhone').value };
     if (S.photo !== undefined) body.photo = S.photo;
     if (!body.name.trim()) { $('formErr').textContent = 'विद्यार्थी का नाम लिखिए।'; return; }
     $('saveStudent').disabled = true; $('formErr').textContent = '';
-    api(body).then(function (j) { $('saveStudent').disabled = false; S.students = j.students; resetForm(); renderAll(); toast('हो गया ✔'); })
+    api(body).then(function (j) { $('saveStudent').disabled = false; if (newCls !== S.cls) { S.sec = 'add'; openClass(newCls); toast('कक्षा ' + newCls.replace('class-', '') + ' में जुड़ गया ✔'); return; } S.students = j.students; resetForm(); renderAll(); toast('हो गया ✔'); })
       .catch(function (e) { $('saveStudent').disabled = false; if (e.message !== 'relogin') $('formErr').textContent = e.message; });
+  }
+
+  // ---- पूछताछ / सूचना / परीक्षा / खर्च ----
+  S.col = {};
+  function colLoad(n) { return api({ action: 'colget', col: n }).then(function (j) { S.col[n] = j.items; return j.items; }); }
+  function colSave(n, items) { return api({ action: 'colset', col: n, items: items }).then(function (j) { S.col[n] = j.items; return j.items; }); }
+  function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function colErr(id) { return function (e) { if (e.message === 'relogin') return; $(id).innerHTML = '<p class="err">' + esc(e.message === 'अज्ञात काम।' ? 'यह सुविधा चालू करने के लिए सर्वर अपडेट बाक़ी है।' : e.message) + '</p>'; }; }
+  function showMsg(name, phone, text) { curMsg = { name: name, guardianPhone: phone || '' }; $('modalTo').textContent = name + (phone ? ' · ' + phone : ''); $('modalText').value = text; syncWa(); $('modal').classList.add('open'); }
+  function ph10(v) { var d = String(v || '').replace(/\D/g, ''); if (d.length > 10) d = d.slice(-10); return /^[6-9]\d{9}$/.test(d) ? d : ''; }
+  var FOOT = '\n\nधन्यवाद।\nNO.1 SCIENCE TEACHING CENTRE';
+
+  // पूछताछ
+  var ENQ_ST = ['नया', 'संपर्क किया', 'दाखिला हुआ', 'नहीं आया'];
+  function loadEnq() { $('enqList').innerHTML = '<p class="note">खुल रहा है…</p>'; colLoad('enquiry').then(renderEnq).catch(colErr('enqList')); }
+  function renderEnq() {
+    var a = (S.col.enquiry || []).slice().reverse();
+    $('enqList').innerHTML = a.length ? a.map(function (x) {
+      return '<div class="st" data-id="' + esc(x.id) + '"><div class="st-head"><div><b>' + esc(x.name) + '</b>' + (x.cls ? '<span class="tag">कक्षा ' + esc(x.cls) + '</span>' : '') + '<span class="tag">' + esc(x.status) + '</span></div></div>' +
+        '<div class="st-sub">मोबाइल: ' + esc(x.phone) + (x.note ? '<br>' + esc(x.note) : '') + '<br>' + esc(fmtDate(x.date)) + '</div>' +
+        '<div class="acts"><select data-ea="st" style="width:auto">' + ENQ_ST.map(function (t) { return '<option' + (t === x.status ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select>' +
+        '<button type="button" class="btn wa sm" data-ea="wa">📲 संदेश</button><button type="button" class="btn ghost sm" data-ea="del">🗑️</button></div></div>';
+    }).join('') : '<p class="note">अभी कोई पूछताछ नहीं।</p>';
+  }
+  function enqSave() {
+    var name = $('eName').value.trim(), phone = ph10($('ePhone').value);
+    if (!name) { $('eErr').textContent = 'नाम लिखिए।'; return; }
+    if (!phone) { $('eErr').textContent = '10 अंकों का सही मोबाइल नंबर लिखिए।'; return; }
+    var a = (S.col.enquiry || []).concat([{ id: uid(), name: name.slice(0, 60), cls: $('eCls').value, phone: phone, note: $('eNote').value.trim().slice(0, 120), status: 'नया', date: todayStr() }]);
+    $('eErr').textContent = ''; $('eSave').disabled = true;
+    colSave('enquiry', a).then(function () { $('eSave').disabled = false; ['eName', 'ePhone', 'eNote'].forEach(function (i) { $(i).value = ''; }); renderEnq(); toast('जुड़ गया ✔'); })
+      .catch(function (e) { $('eSave').disabled = false; if (e.message !== 'relogin') $('eErr').textContent = e.message; });
+  }
+  function enqAct(id, act, val) {
+    var a = S.col.enquiry || [], x = a.filter(function (i) { return i.id === id; })[0]; if (!x) return;
+    if (act === 'wa') { showMsg(x.name, x.phone, 'नमस्कार,\n\nNO.1 SCIENCE TEACHING CENTRE में ' + (x.cls ? 'कक्षा ' + x.cls + ' के ' : '') + 'दाखिले की पूछताछ के लिए धन्यवाद। अधिक जानकारी या दाखिले के लिए हमसे संपर्क करें।' + FOOT); return; }
+    var next = act === 'del' ? a.filter(function (i) { return i.id !== id; }) : a.map(function (i) { if (i.id === id) i.status = val; return i; });
+    if (act === 'del' && !confirm(x.name + ' की पूछताछ हटाएँ?')) return;
+    colSave('enquiry', next).then(renderEnq).catch(function (e) { if (e.message !== 'relogin') toast(e.message); });
+  }
+
+  // सूचनाएँ
+  function loadNot() { $('notList').innerHTML = '<p class="note">खुल रहा है…</p>'; colLoad('notices').then(renderNot).catch(colErr('notList')); }
+  function renderNot() {
+    var a = (S.col.notices || []).slice().reverse();
+    $('notList').innerHTML = a.length ? a.map(function (x) {
+      return '<div class="st" data-id="' + esc(x.id) + '"><b>' + esc(x.title) + '</b><div class="st-sub" style="white-space:pre-line">' + esc(x.text) + '<br><br>' + esc(fmtDate(x.date)) + '</div>' +
+        '<div class="acts"><button type="button" class="btn wa sm" data-na="share">📲 WhatsApp पर भेजें</button><button type="button" class="btn ghost sm" data-na="del">🗑️ हटाएँ</button></div></div>';
+    }).join('') : '<p class="note">अभी कोई सूचना नहीं।</p>';
+  }
+  function notSave() {
+    var t = $('nTitle').value.trim(), x = $('nText').value.trim();
+    if (!t || !x) { $('nErr').textContent = 'शीर्षक और सूचना दोनों लिखिए।'; return; }
+    var a = (S.col.notices || []).concat([{ id: uid(), title: t.slice(0, 80), text: x.slice(0, 600), date: todayStr() }]);
+    $('nErr').textContent = ''; $('nSave').disabled = true;
+    colSave('notices', a).then(function () { $('nSave').disabled = false; $('nTitle').value = ''; $('nText').value = ''; renderNot(); toast('सहेज ली ✔'); })
+      .catch(function (e) { $('nSave').disabled = false; if (e.message !== 'relogin') $('nErr').textContent = e.message; });
+  }
+
+  // परीक्षा और अंक
+  function curExam() { var id = $('xSel').value; return (S.col.exams || []).filter(function (x) { return x.id === id; })[0]; }
+  function loadExam() {
+    $('exCls').textContent = 'कक्षा ' + clsNum(); $('marksList').innerHTML = '<p class="note">खुल रहा है…</p>';
+    Promise.all([colLoad('exams'), colLoad('marks-' + S.cls), api({ action: 'list', cls: S.cls })]).then(function (r) { S.students = r[2].students; S.loadedCls = ''; renderExam(); }).catch(colErr('marksList'));
+  }
+  function renderExam(keep) {
+    var ex = (S.col.exams || []).filter(function (x) { return x.cls === S.cls; });
+    var prev = keep || $('xSel').value;
+    $('xSel').innerHTML = ex.length ? ex.map(function (x) { return '<option value="' + esc(x.id) + '">' + esc(x.name + ' · ' + x.sub + ' (' + x.max + ')') + '</option>'; }).join('') : '<option value="">पहले परीक्षा बनाइए</option>';
+    if (prev && ex.some(function (x) { return x.id === prev; })) $('xSel').value = prev;
+    renderMarks();
+  }
+  function renderMarks() {
+    var e = curExam(); $('marksSave').classList.toggle('hide', !e); $('xDel').classList.toggle('hide', !e);
+    if (!e) { $('marksList').innerHTML = '<p class="note">इस कक्षा की कोई परीक्षा नहीं है।</p>'; return; }
+    var m = (S.col['marks-' + S.cls] || {})[e.id] || {};
+    var list = S.students.slice().sort(function (a, b) { return (a.rollNo || 0) - (b.rollNo || 0); });
+    $('marksList').innerHTML = list.length ? list.map(function (s) {
+      return '<div class="st" data-sid="' + esc(s.id) + '"><div class="st-head"><div><b>' + esc(s.name) + '</b><span class="tag">रोल ' + esc(s.rollNo || '-') + '</span></div></div>' +
+        '<div class="acts" style="align-items:center;margin-top:8px"><input type="text" inputmode="decimal" data-mk="1" maxlength="6" placeholder="अंक / ' + e.max + '" value="' + esc(m[s.id] == null ? '' : m[s.id]) + '" style="width:120px"><button type="button" class="btn wa sm" data-xa="msg">📲 अभिभावक को</button></div></div>';
+    }).join('') : '<p class="note">इस कक्षा में अभी कोई विद्यार्थी नहीं।</p>';
+  }
+  function xSave() {
+    var name = $('xName').value.trim(), sub = $('xSub').value.trim(), max = parseInt($('xMax').value, 10);
+    if (!name || !sub || !(max >= 1)) { $('xErr').textContent = 'नाम, विषय और पूर्णांक लिखिए।'; return; }
+    var id = uid(), a = (S.col.exams || []).concat([{ id: id, cls: S.cls, name: name.slice(0, 60), sub: sub.slice(0, 30), max: max, date: $('xDate').value || todayStr() }]);
+    $('xErr').textContent = ''; $('xSave').disabled = true;
+    colSave('exams', a).then(function () { $('xSave').disabled = false; $('xName').value = ''; $('xSub').value = ''; renderExam(id); toast('परीक्षा बन गई ✔'); })
+      .catch(function (e) { $('xSave').disabled = false; if (e.message !== 'relogin') $('xErr').textContent = e.message; });
+  }
+  function readMarks(e) {
+    var out = {}, bad = '';
+    Array.prototype.forEach.call($('marksList').querySelectorAll('[data-sid]'), function (row) {
+      var v = row.querySelector('[data-mk]').value.trim(); if (v === '') return;
+      var n = parseFloat(v.replace(',', '.'));
+      if (isNaN(n) || n < 0 || n > e.max) { bad = row.querySelector('b').textContent; return; }
+      out[row.getAttribute('data-sid')] = n;
+    });
+    return { out: out, bad: bad };
+  }
+  function marksSave() {
+    var e = curExam(); if (!e) return; var r = readMarks(e);
+    if (r.bad) { toast(r.bad + ' के अंक 0 से ' + e.max + ' के बीच लिखिए।'); return; }
+    var all = S.col['marks-' + S.cls] || {}; all[e.id] = r.out;
+    $('marksSave').disabled = true;
+    colSave('marks-' + S.cls, all).then(function () { $('marksSave').disabled = false; toast('अंक सहेज लिए ✔'); }).catch(function (er) { $('marksSave').disabled = false; if (er.message !== 'relogin') toast(er.message); });
+  }
+  function xDelete() {
+    var e = curExam(); if (!e || !confirm('"' + e.name + '" हटाएँ? इसके अंक भी हट जाएँगे।')) return;
+    var all = S.col['marks-' + S.cls] || {}; delete all[e.id];
+    colSave('exams', (S.col.exams || []).filter(function (x) { return x.id !== e.id; })).then(function () { return colSave('marks-' + S.cls, all); }).then(function () { renderExam(); toast('हटा दिया'); }).catch(function (er) { if (er.message !== 'relogin') toast(er.message); });
+  }
+  function marksMsg(row) {
+    var e = curExam(); if (!e) return; var s = S.students.filter(function (x) { return x.id === row.getAttribute('data-sid'); })[0]; if (!s) return;
+    var v = row.querySelector('[data-mk]').value.trim(), n = parseFloat(v.replace(',', '.'));
+    if (v === '' || isNaN(n) || n < 0 || n > e.max) { toast('पहले सही अंक लिखिए।'); return; }
+    var pct = Math.round(n / e.max * 1000) / 10;
+    showMsg(s.name, s.guardianPhone, 'नमस्कार अभिभावक जी,\n\nआपके बच्चे ' + s.name + ' (कक्षा ' + clsNum() + ') का ' + e.name + ' (' + e.sub + ') में प्राप्तांक: ' + n + ' / ' + e.max + ' (' + pct + '%)।' + FOOT);
+  }
+
+  // खर्च
+  function loadExp() {
+    if (!$('pMonth').value) $('pMonth').value = todayStr().slice(0, 7);
+    if (!$('pDate').value) $('pDate').value = todayStr();
+    $('expList').innerHTML = '<p class="note">खुल रहा है…</p>'; colLoad('expenses').then(renderExp).catch(colErr('expList'));
+  }
+  function renderExp() {
+    var m = $('pMonth').value || todayStr().slice(0, 7);
+    var a = (S.col.expenses || []).filter(function (x) { return x.date.slice(0, 7) === m; }).sort(function (x, y) { return y.date.localeCompare(x.date); });
+    $('pTot').textContent = '₹' + a.reduce(function (t, x) { return t + x.amt; }, 0);
+    $('expList').innerHTML = a.length ? a.map(function (x) {
+      return '<div class="st" data-id="' + esc(x.id) + '"><div class="st-head"><div><b>₹' + x.amt + '</b><span class="tag">' + esc(x.cat) + '</span></div></div><div class="st-sub">' + esc(fmtDate(x.date)) + (x.note ? ' · ' + esc(x.note) : '') + '</div><div class="acts"><button type="button" class="btn ghost sm" data-pa="del">🗑️ हटाएँ</button></div></div>';
+    }).join('') : '<p class="note">इस महीने कोई खर्च दर्ज नहीं।</p>';
+  }
+  function expSave() {
+    var amt = parseInt($('pAmt').value, 10), d = $('pDate').value || todayStr();
+    if (!(amt >= 1)) { $('pErr').textContent = 'सही रकम लिखिए।'; return; }
+    var a = (S.col.expenses || []).concat([{ id: uid(), date: d, cat: $('pCat').value, amt: amt, note: $('pNote').value.trim().slice(0, 80) }]);
+    $('pErr').textContent = ''; $('pSave').disabled = true;
+    colSave('expenses', a).then(function () { $('pSave').disabled = false; $('pAmt').value = ''; $('pNote').value = ''; $('pMonth').value = d.slice(0, 7); renderExp(); toast('जुड़ गया ✔'); })
+      .catch(function (e) { $('pSave').disabled = false; if (e.message !== 'relogin') $('pErr').textContent = e.message; });
   }
 
   // ---- घटनाएँ ----
@@ -607,8 +805,29 @@ body.login-mode #side,body.login-mode #sideBg,body.login-mode .mbtn{display:none
   $('menuBtn').addEventListener('click', function () { $('side').classList.contains('open') ? closeSide() : openSide(); });
   $('sideBg').addEventListener('click', closeSide);
   $('sideLogout').addEventListener('click', function () { logout(false); });
-  $('sideCls').addEventListener('change', function () { if (this.value) { if (S.sec === 'home') S.sec = 'stu'; openClass(this.value); closeSide(); } });
+  $('sideCls').addEventListener('change', function () { if (!this.value) return; if (TOOLS[S.sec]) { S.cls = this.value; if (S.sec === 'exam') showTool(); closeSide(); return; } if (S.sec === 'home') S.sec = 'stu'; openClass(this.value); closeSide(); });
   Array.prototype.forEach.call(document.querySelectorAll('#side [data-go]'), function (b) { b.addEventListener('click', function () { setSec(b.getAttribute('data-go')); }); });
+  $('eSave').addEventListener('click', enqSave);
+  $('enqList').addEventListener('click', function (e) { var b = e.target.closest ? e.target.closest('[data-ea]') : null; if (!b || b.tagName === 'SELECT') return; var r = b.closest('.st'); if (r) enqAct(r.getAttribute('data-id'), b.getAttribute('data-ea')); });
+  $('enqList').addEventListener('change', function (e) { var b = e.target; if (b.getAttribute && b.getAttribute('data-ea') === 'st') { var r = b.closest('.st'); if (r) enqAct(r.getAttribute('data-id'), 'st', b.value); } });
+  $('nSave').addEventListener('click', notSave);
+  $('notList').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-na]') : null; if (!b) return; var r = b.closest('.st'); if (!r) return;
+    var id = r.getAttribute('data-id'), x = (S.col.notices || []).filter(function (i) { return i.id === id; })[0]; if (!x) return;
+    if (b.getAttribute('data-na') === 'share') showMsg('सूचना (किसी को भी भेजें)', '', '📢 ' + x.title + '\n\n' + x.text + FOOT);
+    else if (confirm('यह सूचना हटाएँ?')) colSave('notices', (S.col.notices || []).filter(function (i) { return i.id !== id; })).then(renderNot).catch(function (er) { if (er.message !== 'relogin') toast(er.message); });
+  });
+  $('xSave').addEventListener('click', xSave);
+  $('xSel').addEventListener('change', renderMarks);
+  $('marksSave').addEventListener('click', marksSave);
+  $('xDel').addEventListener('click', xDelete);
+  $('marksList').addEventListener('click', function (e) { var b = e.target.closest ? e.target.closest('[data-xa]') : null; if (b) marksMsg(b.closest('.st')); });
+  $('pSave').addEventListener('click', expSave);
+  $('pMonth').addEventListener('change', renderExp);
+  $('expList').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-pa]') : null; if (!b) return; var id = b.closest('.st').getAttribute('data-id');
+    if (confirm('यह खर्च हटाएँ?')) colSave('expenses', (S.col.expenses || []).filter(function (i) { return i.id !== id; })).then(renderExp).catch(function (er) { if (er.message !== 'relogin') toast(er.message); });
+  });
   $('feeMonth').addEventListener('change', function () { if (this.value) { S.feeMonth = this.value; renderFees(); } });
   $('feeFilter').addEventListener('change', renderFees);
   $('feeList').addEventListener('click', function (e) {
@@ -626,7 +845,7 @@ body.login-mode #side,body.login-mode #sideBg,body.login-mode .mbtn{display:none
       if (!confirm(s.name + ' को हटाएँ?')) return;
       api({ action: 'remove', cls: S.cls, id: id }).then(function (j) { S.students = j.students; delete S.marks[id]; renderAll(); toast('हटा दिया'); }).catch(function (er) { if (er.message !== 'relogin') toast(er.message); });
     } else if (act === 'edit') {
-      S.sec = 'add'; showSec(); S.editing = id; S.photo = undefined;
+      S.sec = 'add'; showSec(); S.editing = id; $('fCls').value = S.cls; $('fCls').disabled = true; S.photo = undefined;
       $('fName').value = s.name; $('fRoll').value = s.rollNo || ''; $('fBoard').value = s.board || ''; $('fBatch').value = s.batch || ''; $('fAdm').value = s.admissionDate || ''; $('fFee').value = s.monthlyFee || '';
       $('fSPhone').value = s.studentPhone || ''; $('fFather').value = s.fatherName || ''; $('fMother').value = s.motherName || ''; $('fGPhone').value = s.guardianPhone || ''; showPrev(s.photo || '');
       $('saveStudent').textContent = 'सुधार सहेजें'; $('addTitle').textContent = '✏️ विद्यार्थी की जानकारी सुधारें'; $('cancelEdit').classList.remove('hide');
