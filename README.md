@@ -1,23 +1,55 @@
-# NSTC Classes + AI Teacher
+# NO.1 SCIENCE TEACHING CENTRE (NSTC Classes)
 
-## Website files
-- `index.html` — GitHub Pages website with AI chat widget
-- `images/` — logo and four teacher photos
-- `worker.js` — Cloudflare Worker backend; keeps the OpenAI API key server-side
+**उज्ज्वल भविष्य के लिए गुणवत्तापूर्ण शिक्षा** · कक्षा 6 से 12 · बिहार बोर्ड और CBSE · हिंदी व अंग्रेज़ी माध्यम
 
-## Important setup
-1. Deploy `worker.js` as a Cloudflare Worker.
-2. In Worker Settings > Variables and Secrets, add:
-   - Secret: `OPENAI_API_KEY` = your OpenAI API key
-   - Variable: `ALLOWED_ORIGIN` = `https://YOUR-GITHUB-USERNAME.github.io`
-   - Optional variable: `OPENAI_MODEL` = `gpt-4.1-mini`
-3. In `index.html`, replace `PASTE_YOUR_CLOUDFLARE_WORKER_URL_HERE` with the deployed Worker URL.
-4. Upload `index.html` and the complete `images` folder to the root of your GitHub Pages repository.
+🌐 **वेबसाइट:** https://nstcclass.github.io/nstc-classes/
 
-## Security notes
-- Never put the OpenAI API key in `index.html`, GitHub, or a public repository.
-- Use API access only with the account owner's permission; API usage may cost money and is subject to provider limits.
-- Ask a parent/guardian or responsible adult to handle provider account setup, billing, and secret management.
-- Set `ALLOWED_ORIGIN` to your exact GitHub Pages origin. Do not use `*`.
-- This starter includes origin checking and request-size limits, but production use should also add rate limiting/abuse protection and monitor usage.
-- The chatbot sends the student's question to the AI provider. Tell students not to enter passwords, phone numbers, addresses, or other private information.
+📍 **पता:** आमवा बैरागी टोला, मदर टेरेसा पब्लिक स्कूल
+
+## शिक्षक
+
+| शिक्षक | मोबाइल |
+|---|---|
+| नूरुल्लाह सर | 79923 56481 |
+| मुमताज़ सर | 87098 82972 |
+| इकराम सर | 62036 95198 |
+| अशोक सर | 77177 95942 |
+
+## वेबसाइट में क्या है
+
+- **मेरा कोना** — कक्षा चुनिए, रोज़ का सवाल, लगातार दिनों की स्ट्रीक, पिछले टेस्ट के स्कोर
+- **ऑनलाइन टेस्ट** — कक्षा 6 से 12 के MCQ टेस्ट, हर बार नए सवाल, WhatsApp पर स्कोर शेयर
+- **अध्ययन सामग्री** — किताबें, नोट्स, मॉडल पेपर (PDF)
+- **NSTC AI** — पढ़ाई में मदद करने वाला चैट सहायक
+- **साइड मेन्यू**, डार्क मोड, हिंदी/English, फ़ोन में ऐप की तरह इंस्टॉल
+
+## शिक्षक पैनल (`sir-panel.html`)
+
+केवल शिक्षकों के लिए, पासवर्ड से सुरक्षित (5 सेकंड बाहर रहने पर अपने-आप लॉक)।
+विद्यार्थी और एडमिशन · हाज़िरी · फीस · पूछताछ · सूचनाएँ · परीक्षा और अंक · खर्च · अभिभावक को WhatsApp संदेश
+
+## फ़ोल्डर कैसे बना है
+
+```
+index.html, about.html, books.html, contact.html, faq.html ...   सार्वजनिक पेज
+test.html            ऑनलाइन टेस्ट का पेज
+tests/               टेस्ट के सवाल (index.json + हर टेस्ट की अलग .json)
+menu.js, home.js     साइड मेन्यू और "मेरा कोना"
+sir-panel.html       शिक्षक पैनल
+site.webmanifest, panel.webmanifest, sw.js, images/   ऐप इंस्टॉल के लिए
+worker-*.js          Cloudflare Workers का कोड (AI चैट और पैनल का डेटाबेस)
+```
+
+## नया टेस्ट जोड़ना
+
+1. `tests/` में नई फ़ाइल बनाइए, जैसे `class9-maths-2.json`:
+   `{"id","title_hi","title_en","questions":[{"q","o":[4 विकल्प],"a":सही विकल्प का नंबर 0-3,"e":"व्याख्या"}]}`
+2. `tests/index.json` में उसी टेस्ट की एक एंट्री जोड़िए (id, नाम, class, विषय, प्रश्नों की संख्या)।
+
+## नोट
+
+- साइट GitHub Pages पर चलती है। फ़ाइल बदलकर commit करने के 1-2 मिनट बाद बदलाव दिखता है।
+- पैनल का पासवर्ड और गुप्त कुंजियाँ केवल Cloudflare की सेटिंग में रहती हैं। इस repo में कोई पासवर्ड नहीं है।
+- विद्यार्थियों की जानकारी सार्वजनिक नहीं है। वह Cloudflare के डेटाबेस में रहती है।
+
+© NO.1 SCIENCE TEACHING CENTRE (NSTC CLASSES)
