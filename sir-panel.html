@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b2948">
+<link rel="manifest" href="panel.webmanifest">
+<link rel="apple-touch-icon" href="images/panel-192.png">
 <title>शिक्षक पैनल | NSTC Classes</title>
 <link rel="icon" type="image/png" href="images/logo.png">
 <script src="theme.js"></script>
@@ -856,5 +858,6 @@ body.login-mode #side,body.login-mode #sideBg,body.login-mode .mbtn{display:none
   if (sessionStorage.getItem('nstc_admin_token')) home(); else views('loginView');
 })();
 </script>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}</script>
 </body>
 </html>
