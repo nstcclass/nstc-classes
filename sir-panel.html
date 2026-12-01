@@ -858,7 +858,19 @@ body.login-mode #side,body.login-mode #sideBg,body.login-mode .mbtn{display:none
     }
   });
 
-  if (sessionStorage.getItem('nstc_admin_token')) home(); else views('loginView');
+  // ऑटो-लॉक: 5 सेकंड से ज़्यादा बाहर रहने पर फिर से लॉगिन माँगे
+  var LOCK_MS = 5 * 1000;
+  function stamp() { try { localStorage.setItem('nstc_last', String(Date.now())); } catch (e) {} }
+  function lockCheck() {
+    if (!sessionStorage.getItem('nstc_admin_token')) return;
+    var t = 0; try { t = parseInt(localStorage.getItem('nstc_last') || '0', 10); } catch (e) {}
+    if (t && Date.now() - t > LOCK_MS) { logout(false); $('loginErr').textContent = '🔒 सुरक्षा के लिए पैनल लॉक हो गया। फिर से लॉगिन कीजिए।'; }
+  }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) stamp(); else lockCheck(); });
+  window.addEventListener('pagehide', stamp);
+  setInterval(function () { if (!document.hidden && sessionStorage.getItem('nstc_admin_token')) stamp(); }, 15000);
+  lockCheck();
+  if (sessionStorage.getItem('nstc_admin_token')) { stamp(); home(); } else views('loginView');
 })();
 </script>
 <script>(function(){var dp=null,bs=document.querySelectorAll('.instBtn');if(!bs.length)return;function hide(){bs.forEach(function(x){x.style.display='none'})}
